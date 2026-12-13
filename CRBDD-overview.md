@@ -5,8 +5,6 @@ date: 2026-10-25
 updated: 2026-10-26
 ---
 
-TESTING
-
 This blog post provides preliminary software documentation for CRBDD, the Coconut Rhinoceros Beetle Damage Detection Project.
 
 ## Background
