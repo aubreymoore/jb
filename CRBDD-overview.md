@@ -9,7 +9,7 @@ This blog post provides preliminary software documentation for CRBDD, the Coconu
 
 ## Background
 
-The objective of CRBDD is to provide a standardized automated system for detecting coconut palms in digital images and for measuring the extent of coconut rhinoceros beetle (CRB), *Oryctes rhinoceros*, frrding damage to each detected palm.
+The objective of CRBDD is to provide a standardized automated system for detecting coconut palms in digital images and for measuring the extent of coconut rhinoceros beetle (CRB), *Oryctes rhinoceros*, feeding damage to each detected palm.
 
 
 Feeding damage is caused by CRB adults which bore into crowns to feed on sap. CRB grubs feed only on decaying plant material and do no damage. 
@@ -21,8 +21,7 @@ V-shaped cuts remain visible until the frond senesces and falls off the palm aft
 Visual surveys of CRB damage have long been used for early detection of CRB in new geographic areas and to monitor changes over time and space, especially in response to control activities,
 Prior to the advent of digital photography and geographic positioning systems, surveys were done by direct observation. These days, survey data are usually collected as georeferenced images.
 In addition to planned surveys, many images available on the internet contain occurrences of healthy, damaged and dead coconut palms. 
-
-The number of images containing one or more coconut palms available on the Internet is estimated to be [between tens of millions to at least hundreds of millions](https://share.google/aimode/ylKTq7S8nQJ8caRz9). And thousands more are added daily.
+Images containing coconut palms are uploaded to the World Wide Web at an estimated rate of 58 to 1,400 images per second (roughly 5 million to 120 million per day) (Google AI, 2026-12-13).
 
 Much of the information in this blog post is available in [this screencast](https://doi.org/10.5281/zenodo.22984117).
 
@@ -99,11 +98,32 @@ erDiagram
 
 ### Inputs
 
+Info coming soon.
+
 ### Differentiating Between Live and Dead Trees
 
-Live and dead coconut palms can be differentiated using the shape of objects detected by SAM3.
-Each shape is stored in the database as a polygon in the **tree_poly** field of the **tree** table.
-To classify tree shapes, Hu moments invariants are used for feature extraction and HDBSCAN is used for for clustering and discrimination [details](https://share.google/aimode/dS6jXU2Prtvrl8TtI).  
+Live and dead coconut palms can be differentiated using the shape of objects detected by SAM3 which are stored in the database as a polygon in the **tree_poly** field of the **tree** table.
+
+Each shape is encoded as a set of seven invariant feature values derived from image central moments (Hu moments). 
+These moments are invariant to translation (position), scale (size), and rotation (orientation).
+
+A random forest classification (RFC) model was trained to differentiate between live and dead trees. RFC was chosen because it outperformed 
+Gradient Boosting, KNN, SVN+M and Logistic Regression models for this application (see /home/aubrey/Desktop/crb-2026-05-13/sklearn_classifier_comparison.ipynb).
+
+**RFC model training.**
+
+```{figure}
+:label: my-mermaid-figure2
+:align: left
+My nice figure.
+```{mermaid}
+
+flowchart TD
+    a[SAM3 segmentation model for <b>coconut palm trees</b>] -->
+    A["tree shapes (tree_polys)"] --> B["shape descriptors (log Hu invariants)"]
+    B --> C[Random Forest classification model]
+    C --> D[tree classified as live or dead] --> E[save tree_class in tree table]
+```
 
 ### Detecting V-shaped Cuts
 
@@ -111,6 +131,12 @@ Cuts to tree polygons are detected using elliptic Fourier analysis (EFA) [detail
 Resulting cut shapes are classified in the same way that tree shapes were: Hu moments invariants are used for feature extraction and HDBSCAN is used for for clustering and discrimination.
 
 ### Outputs
+
+### Results
+
+The gold standard for a CRB occurrence records is specimens identified by a qualified taxonomist and confirmation by DNA barcoding.
+However, suspected CRB feeding damage detected in images may provide evidence of occurrence. Note that if a v-shaped cut was caused by an a CRB adult,
+there will always be an associated bore hole. If a bore hole is not be visible from the ground, it may be necessary to fell the coconut palm and dissect the crown to confirm presence of a bore hole caused by adult CRB feeding.
 
 ## References
 
