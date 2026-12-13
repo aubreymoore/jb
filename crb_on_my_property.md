@@ -34,9 +34,10 @@ who is participating in a CRB pheromone trapping? Gotta be miniscule."
 5,,female; residue left in panel trap
 6,,male; residue left in panel trap
 7,,female; residue left in panel trap
-8,https://www.inaturalist.org/observations/339411070,female; DeFence trap
-9,,male,2025-05-19
-10,,male,2025-06-27
+8, https://www.inaturalist.org/observations/339411070, "female; DeFence trap"
+9, ,"male,2025-05-19"
+10, ,"male,2025-06-27"
+11, ,"female on back underneath light on porch, 2026-12-12"
 ```
 
 ## References
