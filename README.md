@@ -23,3 +23,4 @@ git add .
 git commit -m "new stuff"
 git push
 ```
+After a few minutes, the updated blog should be available at [https://aubreymoore.github.io/jb](https://aubreymoore.github.io/jb).
