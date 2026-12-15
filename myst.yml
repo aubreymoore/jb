@@ -46,6 +46,8 @@ project:
     - file: crb_damage_survey_archive.md
     - file: CRB relatives on Guam.md
     - file: CRBDD-overview.md
+    - file: Fourier_shape_descriptors.md
+    - file: crb_on_my_property.md
     
 site:
   template: book-theme
